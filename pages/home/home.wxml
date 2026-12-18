@@ -1,0 +1,22 @@
+<view class="page">
+ <view class="top"><view><view class="brand">校园圈 <text class="plus">Campus+</text></view><view class="muted">连接每一所大学的真实生活</view></view><view class="school" bindtap="chooseSchool">🏫 {{schoolName}}⌄</view></view>
+ <view class="search" bindtap="goDiscover">⌕ 搜索校园动态、话题和同学</view>
+ <view class="hero"><view class="hero-title">大学生活，<text>从这里开始</text></view><view class="hero-sub">发现校园新鲜事 · 认识有趣的人</view><view class="hero-tags"><text>校园热榜</text><text>本校动态</text><text>兴趣圈子</text></view></view>
+ <view class="quick">
+  <view bindtap="openCategory" data-type="二手"><text class="qicon">♧</text><text>二手集市</text></view>
+  <view bindtap="openCategory" data-type="兼职"><text class="qicon">▣</text><text>兼职实习</text></view>
+  <view bindtap="openCategory" data-type="表白墙"><text class="qicon">♡</text><text>校园树洞</text></view>
+  <view bindtap="openCategory" data-type="活动"><text class="qicon">✦</text><text>校园活动</text></view>
+ </view>
+ <view class="section"><text class="section-title">校园广场</text><text class="muted">大家都在聊</text></view>
+ <view class="filters"><text class="active">推荐</text><text>关注</text><text>最新</text><text>热门</text></view>
+ <block wx:for="{{posts}}" wx:key="id">
+  <view class="card post">
+   <view class="author"><view class="avatar">{{item.avatar}}</view><view class="author-info"><view class="name">{{item.author}} <text class="verified" wx:if="{{item.verified}}">校园认证</text></view><view class="muted">{{item.school}} · {{item.time}}</view></view><text class="pill">{{item.category}}</text></view>
+   <view class="post-title">{{item.title}}</view><view class="post-body">{{item.content}}</view>
+   <view class="topic" wx:if="{{item.topic}}"># {{item.topic}}</view>
+   <view class="actions"><text>♡ {{item.likes}}</text><text>▤ {{item.comments}} 条评论</text><text>↗ 分享</text></view>
+  </view>
+ </block>
+ <view class="footer muted">校园圈 · 让校园生活更有连接</view>
+</view>
